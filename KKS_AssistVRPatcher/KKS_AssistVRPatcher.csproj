@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    KKS_AssistVRPatcher: Koikatsu Sunshine（KKS）の公式VR用。KKS_AssistVR のメニュー窓の ON/OFF のボタンを設定で選べるようにする。
+    KKS_AssistVR・ゲーム本体（VR の Assembly-CSharp）は参照しない（リフレクションのみ）。KKS は .NET 4.6 / Unity 2019.4。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <Version>0.2.1</Version>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <EnableDefaultItems>False</EnableDefaultItems>
+    <AssemblyName>KKS_AssistVRPatcher</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Configurations>Release_KKS</Configurations>
+    <Configuration Condition="'$(Configuration)' == ''">Release_KKS</Configuration>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameManagedPath>..\..\KoikatsuSunshine_Data\Managed</GameManagedPath>
+    <DefineConstants>KKS</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>None</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="AssistVRPatcherPlugin.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>..\..\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedPath)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="$(GameManagedPath)\UnityEngine.*Module.dll">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
